@@ -112,6 +112,8 @@ Install it through **Settings → Marketplace** (search for *Doug Futurista*; HA
 `themes/doug-futurista.yaml` into your `themes/` folder. Optional: install **card-mod** for the frosted-glass blur and load it with `frontend: extra_module_url: - /local/community/lovelace-card-mod/card-mod.js` (restart once).
 Change the accent color by editing the two `DESTAQUE` values.
 
-## Licença
+## Créditos e licença
 
-MIT.
+Criado por [Douglas Baptista](https://dougsmarthome.com.br) (Doug Smart Home).
+Licença [Apache 2.0](LICENSE). Se fizer fork ou redistribuir, mantenha o arquivo
+[NOTICE](NOTICE) e indique que o projeto se baseia neste, com link para o original.
