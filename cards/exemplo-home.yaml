@@ -57,10 +57,10 @@
       styles:
         card:
           - padding: 18px 24px
-          - border-radius: 22px
-          - background: linear-gradient(145deg, rgba(14,34,66,0.78), rgba(8,18,40,0.78))
-          - border: 1px solid rgba(60,200,255,0.25)
-          - color: '#eaf4ff'
+          - border-radius: var(--fx-raio, 22px)
+          - background: var(--fx-superficie, linear-gradient(145deg, rgba(14,34,66,0.78), rgba(8,18,40,0.78)))
+          - border: 1px solid var(--fx-borda, rgba(60,200,255,0.25))
+          - color: 'var(--fx-texto, #eaf4ff)'
         grid:
           - grid-template-areas: '"casa hora"'
           - grid-template-columns: 1fr auto
@@ -69,13 +69,13 @@
           hora: [justify-self: end]
       custom_fields:
         casa: |
-          [[[ return `<div style="font-size:26px;font-weight:800">Minha casa</div><div style="font-size:14px;color:#9fb0cc">tudo em um lugar</div>`; ]]]
+          [[[ return `<div style="font-size:26px;font-weight:800">Minha casa</div><div style="font-size:14px;color:var(--fx-texto-2, #9fb0cc)">tudo em um lugar</div>`; ]]]
         hora: |
           [[[
             const d = new Date();
             const dia = d.toLocaleDateString('pt-BR', {weekday: 'short', day: 'numeric', month: 'short'});
             const h = d.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
-            return `<div style="text-align:right"><div style="font-size:14px;color:#9fb0cc">${dia}</div><div style="font-size:34px;font-weight:800">${h}</div></div>`;
+            return `<div style="text-align:right"><div style="font-size:14px;color:var(--fx-texto-2, #9fb0cc)">${dia}</div><div style="font-size:34px;font-weight:800">${h}</div></div>`;
           ]]]
 
     # ---- pílulas: resumo da casa (troque pelos seus sensores de contagem) ----
