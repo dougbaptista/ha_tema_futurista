@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  hacs:
-    name: HACS
+  marketplace:
+    name: Marketplace
     runs-on: ubuntu-latest
     steps:
       - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main em 01/01/2027

@@ -19,13 +19,13 @@ Feito pelo canal **[Doug Smart Home](https://www.youtube.com/@dougsmarthome)**.
 Grafite quase preto com brilho roxo nas bordas da tela, cartões em relevo, ícones em círculos rebaixados, lilás como
 destaque e ciano como segunda cor. Os cartões `fx_*` mudam junto com o tema.
 
-Com os cartões `fx_*` deste repositório:
-
-![Home de exemplo com o tema Doug Neon](https://raw.githubusercontent.com/dougbaptista/ha_tema_futurista/main/images/neon.jpg)
-
 Com os [Doug Cards](https://github.com/dougbaptista/ha_doug_cards), instalados à parte:
 
 ![Tema Doug Neon com os Doug Cards](https://raw.githubusercontent.com/dougbaptista/ha_tema_futurista/main/images/neon-doug-cards.jpg)
+
+Com os cartões `fx_*` deste repositório, mais simples:
+
+![Home de exemplo com o tema Doug Neon](https://raw.githubusercontent.com/dougbaptista/ha_tema_futurista/main/images/neon.jpg)
 
 ## Privacidade
 
@@ -53,7 +53,7 @@ Quem acessa o painel vê esses dados: combine com as pessoas da casa.
 2. Procure **Doug Futurista** e instale.
 3. Rode a ação `frontend.reload_themes` (ou reinicie o Home Assistant).
 
-No Home Assistant 2026.10 ou anterior, o caminho é o mesmo pelo **HACS**: procure **Doug Futurista** e baixe.
+No Home Assistant 2026.10 ou anterior, o caminho é o mesmo na loja da comunidade que você já tem instalada: procure **Doug Futurista** e baixe.
 
 ### Manual
 
@@ -164,7 +164,7 @@ Precisa de **button-card** e **layout-card** (os dois no Marketplace); o **card-
 **Doug Futurista** is a dark navy glass theme for Home Assistant: translucent cards with a cyan border,
 matching sidebar and header, and a CSS-only circuit-grid background (no image to download).
 Since 2.0 the package also includes **Doug Neon**: soft-relief graphite with purple and cyan. To make the `fx_*` cards follow it, paste `cards/doug-futurista-cards.yaml` into your dashboard again.
-Install it through **Settings → Marketplace** (search for *Doug Futurista*; HACS on older versions) or copy
+Install it through **Settings → Marketplace** (search for *Doug Futurista*; on older versions, the community store you already have) or copy
 `themes/doug-futurista.yaml` into your `themes/` folder. Optional: install **card-mod** for the frosted-glass blur and load it with `frontend: extra_module_url: - /local/community/lovelace-card-mod/card-mod.js` (restart once).
 Change the Doug Futurista accent color by editing its two `DESTAQUE` values.
 

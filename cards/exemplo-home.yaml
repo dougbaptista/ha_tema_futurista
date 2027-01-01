@@ -6,7 +6,7 @@
 # Cole como uma view: painel > editar > ⋮ > Editor de configuração RAW, dentro de "views:".
 #
 # Layout: grade com áreas nomeadas. 4 colunas no computador, 2 no tablet (até 1100 px), 1 no celular (até 620 px).
-# No celular, as pílulas e os sensores ficam em 2 colunas, para o texto caber.
+# No celular, as pílulas ficam em 2 colunas e os sensores em 1, para o texto caber.
 # No layout-card vale a PRIMEIRA mediaquery que casar: por isso a de tela pequena vem antes.
 
 - title: Home
@@ -159,10 +159,14 @@
           variables: {titulo: Gasolina, icone: mdi:gas-station, cor: '#ffc83c', decimais: 2}
 
     # ---- luzes (toque liga/desliga, segurar abre detalhes) ----
-    - type: grid
+    - type: custom:layout-card
       view_layout: {grid-area: luz}
-      columns: 2
-      square: false
+      layout_type: custom:grid-layout
+      layout:
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        grid-gap: 0px
+        margin: -4px -4px -8px # desconta a margem que o layout-card põe em cada cartão
+        padding: 0px
       cards:
         - {type: custom:button-card, template: fx_luz, entity: light.sala_teto, variables: {nome: Sala}}
         - {type: custom:button-card, template: fx_luz, entity: light.cozinha, variables: {nome: Cozinha}}
@@ -180,21 +184,21 @@
         padding: 0px
         mediaquery:
           "(max-width: 620px)":
-            grid-template-columns: repeat(2, minmax(0, 1fr))
+            grid-template-columns: minmax(0, 1fr)
       cards:
         - {type: custom:button-card, template: fx_sensor, entity: binary_sensor.porta_entrada, variables: {tipo: porta, nome: Entrada}}
         - {type: custom:button-card, template: fx_sensor, entity: binary_sensor.janela_sala, variables: {tipo: janela, nome: Janela sala}}
         - {type: custom:button-card, template: fx_sensor, entity: binary_sensor.movimento_garagem, variables: {tipo: movimento, nome: Garagem}}
-        - type: custom:button-card
-          template: fx_acesso
-          entity: cover.portao
-          variables: {tipo: portao, titulo: Portão}
-          tap_action: {action: more-info}   # abre os detalhes; com toggle, um toque sem querer abre o portão
 
-    # ---- ambientes: um por cômodo, com contador de luzes ----
+    # ---- ambientes: um por cômodo, com contador de luzes, e o portão embaixo ----
     - type: vertical-stack
       view_layout: {grid-area: amb}
       cards:
         - {type: custom:button-card, template: fx_ambiente, variables: {nome: Sala, icone: mdi:sofa, luzes: [light.sala_teto]}, tap_action: {action: navigate, navigation_path: /home/areas-sala}}
         - {type: custom:button-card, template: fx_ambiente, variables: {nome: Cozinha, icone: mdi:silverware-fork-knife, luzes: [light.cozinha]}}
         - {type: custom:button-card, template: fx_ambiente, variables: {nome: Varanda, icone: mdi:balcony, luzes: [light.varanda]}}
+        - type: custom:button-card
+          template: fx_acesso
+          entity: cover.portao
+          variables: {tipo: portao, titulo: Portão}
+          tap_action: {action: more-info}   # abre os detalhes; com toggle, um toque sem querer abre o portão
