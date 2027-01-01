@@ -6,6 +6,7 @@
 # Cole como uma view: painel > editar > ⋮ > Editor de configuração RAW, dentro de "views:".
 #
 # Layout: grade com áreas nomeadas. 4 colunas no computador, 2 no tablet (até 1100 px), 1 no celular (até 620 px).
+# No celular, as pílulas e os sensores ficam em 2 colunas, para o texto caber.
 # No layout-card vale a PRIMEIRA mediaquery que casar: por isso a de tela pequena vem antes.
 
 - title: Home
@@ -79,10 +80,17 @@
           ]]]
 
     # ---- pílulas: resumo da casa (troque pelos seus sensores de contagem) ----
-    - type: grid
+    - type: custom:layout-card
       view_layout: {grid-area: pills}
-      columns: 4
-      square: false
+      layout_type: custom:grid-layout
+      layout:
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+        grid-gap: 0px
+        margin: -4px -4px -8px # desconta a margem que o layout-card põe em cada cartão
+        padding: 0px
+        mediaquery:
+          "(max-width: 620px)":
+            grid-template-columns: repeat(2, minmax(0, 1fr))
       cards:
         - type: custom:button-card
           template: fx_pill
@@ -162,10 +170,17 @@
         - {type: custom:button-card, template: fx_luz, entity: light.varanda, variables: {nome: Varanda}}
 
     # ---- segurança ----
-    - type: grid
+    - type: custom:layout-card
       view_layout: {grid-area: seg}
-      columns: 3
-      square: false
+      layout_type: custom:grid-layout
+      layout:
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+        grid-gap: 0px
+        margin: -4px -4px -8px # desconta a margem que o layout-card põe em cada cartão
+        padding: 0px
+        mediaquery:
+          "(max-width: 620px)":
+            grid-template-columns: repeat(2, minmax(0, 1fr))
       cards:
         - {type: custom:button-card, template: fx_sensor, entity: binary_sensor.porta_entrada, variables: {tipo: porta, nome: Entrada}}
         - {type: custom:button-card, template: fx_sensor, entity: binary_sensor.janela_sala, variables: {tipo: janela, nome: Janela sala}}
