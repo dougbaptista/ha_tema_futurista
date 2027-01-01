@@ -196,7 +196,7 @@ fx_aspirador:
       [[[
         const m = {docked: ['Na base', 'var(--fx-ativo, #9fd8ff)'], cleaning: ['Limpando', 'var(--fx-ok, #34e08a)'], returning: ['Voltando à base', 'var(--fx-aberto, #ffc83c)'], paused: ['Pausado', 'var(--fx-aberto, #ffc83c)'], idle: ['Parado', 'var(--fx-texto-2, #9fb0cc)'], error: ['Erro', 'var(--fx-erro, #ff5a6e)'], unavailable: ['Indisponível', 'var(--fx-indisponivel, #ff5a6e)']};
         if (!entity) return `<div style="display:flex;align-items:center;gap:8px;color:var(--fx-erro, #ff9a9a);font-size:13px;text-align:left"><ha-icon icon="mdi:help-circle-outline" style="--mdc-icon-size:22px;margin:0"></ha-icon><span>entidade não encontrada<br><b>${(this._config && this._config.entity) || '(sem entity)'}</b></span></div>`;
-        const [t, c] = m[entity.state] || [entity.state, 'var(--fx-texto-2, #9fb0cc)'];
+        const [t, c] = m[entity.state] || [entity.state.replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';'), 'var(--fx-texto-2, #9fb0cc)'];
         return `<div style="display:flex;align-items:center;gap:12px"><ha-icon icon="mdi:robot-vacuum" style="--mdc-icon-size:30px;color:${c};padding:var(--fx-disco-folga, 0px);border-radius:50%;background:var(--fx-disco, none);box-shadow:var(--fx-disco-sombra, none)"></ha-icon>
           <div style="text-align:left"><div style="font-size:18px;font-weight:700">Aspirador</div><div style="font-size:14px;font-weight:600;color:${c}">${t}</div></div></div>`;
       ]]]
@@ -382,6 +382,9 @@ fx_sensor:
 
 # Botão grande de acesso (portão, porta externa, sirene, visitas): mostra o estado e aciona ao tocar (cada um define a ação).
 fx_acesso:
+  # portão e porta sempre abrem os detalhes, mesmo com um relé (switch); só sirene e visitas ligam ao tocar
+  tap_action:
+    action: "[[[ return entity && ['switch', 'input_boolean'].includes(entity.entity_id.split('.')[0]) && ['sirene', 'visitas'].includes(variables.tipo) ? 'toggle' : 'more-info'; ]]]"
   show_icon: false
   show_name: false
   show_state: false

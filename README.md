@@ -19,12 +19,25 @@ Feito pelo canal **[Doug Smart Home](https://www.youtube.com/@dougsmarthome)**.
 Grafite quase preto com brilho roxo nas bordas da tela, cartões em relevo, ícones em círculos rebaixados, lilás como
 destaque e ciano como segunda cor. Os cartões `fx_*` mudam junto com o tema.
 
+Com os cartões `fx_*` deste repositório:
+
 ![Home de exemplo com o tema Doug Neon](https://raw.githubusercontent.com/dougbaptista/ha_tema_futurista/main/images/neon.jpg)
+
+Com os [Doug Cards](https://github.com/dougbaptista/ha_doug_cards), instalados à parte:
+
+![Tema Doug Neon com os Doug Cards](https://raw.githubusercontent.com/dougbaptista/ha_tema_futurista/main/images/neon-doug-cards.jpg)
+
+## Privacidade
+
+O modelo `fx_pessoa` mostra foto, onde a pessoa está, bateria e passos, lidos do seu Home Assistant. Nada é gravado nem enviado pelos cartões.
+Se você usar em `foto` um endereço da internet, o navegador busca a imagem nesse site. Fotos em `/local/` abrem sem login para quem souber o endereço.
+Quem acessa o painel vê esses dados: combine com as pessoas da casa.
 
 ## Vindo da 1.x
 
 - **Menu, topo e janela de detalhes em relevo** vêm com os [Doug Cards](https://github.com/dougbaptista/ha_doug_cards), que também trazem termostato circular e cartões com barra. Sem eles, o tema muda só as cores.
 - **O tema Doug Futurista não mudou.** O Doug Neon só aparece se você escolher.
+- **Mais seguro:** no `fx_acesso`, portão e porta agora abrem os detalhes ao tocar. Antes, um relé `switch` acionava com um toque só. Vale depois de colar os cartões de novo.
 - **O Marketplace atualiza só os temas.** Para os cartões `fx_*` acompanharem o Doug Neon, cole de novo o conteúdo de
   [`cards/doug-futurista-cards.yaml`](cards/doug-futurista-cards.yaml) no painel, uma vez. Nomes e variáveis são os mesmos.
   Se você editou os modelos, guarde uma cópia antes.
