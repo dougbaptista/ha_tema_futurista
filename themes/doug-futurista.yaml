@@ -1,10 +1,10 @@
-# Doug Futurista — tema de vidro azul-marinho para o Home Assistant
+# Doug Futurista (vidro azul-marinho) e Doug Neon (grafite, roxo e ciano) para o Home Assistant
 # https://github.com/dougbaptista/ha_tema_futurista  ·  canal Doug Smart Home
 #
 # Funciona sozinho. Com o card-mod (opcional) carregado no configuration.yaml em
 # frontend: extra_module_url, ganha o desfoque de vidro nos cartões e na barra do topo.
 #
-# Para trocar a cor de destaque (ex.: a cor do seu time), mude os dois valores
+# Para trocar a cor de destaque do Doug Futurista (ex.: a cor do seu time), mude os dois valores
 # marcados com "DESTAQUE" abaixo: primary-color e accent-color. Botões, abas, menu,
 # interruptores, bordas e a grade do fundo seguem essas duas linhas.
 
@@ -129,3 +129,150 @@ Doug Futurista:
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 1px 0 color-mix(in srgb, var(--primary-color) 25%, transparent), 0 8px 24px rgba(0, 0, 0, 0.35);
     }
+
+# Doug Neon: grafite em relevo, com roxo e ciano. Mesmo painel, outra cara.
+Doug Neon:
+  # ---- fundo (só CSS, sem imagem) ----
+  lovelace-background: >-
+    radial-gradient(ellipse 45% 70% at 0% 15%, rgba(112, 66, 220, 0.34), transparent 70%),
+    radial-gradient(ellipse 40% 65% at 100% 85%, rgba(96, 54, 200, 0.28), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 70% 0%, rgba(79, 216, 235, 0.06), transparent 70%),
+    linear-gradient(160deg, #15121f 0%, #0d0c12 100%) fixed
+  primary-background-color: "#111016"
+  secondary-background-color: "#1b1a22"
+
+  # ---- textos ----
+  primary-text-color: "#f4f2fa"
+  secondary-text-color: "#bbb7ca"
+  disabled-text-color: "#777287"
+  text-primary-color: "#14101f"
+  divider-color: "rgba(255, 255, 255, 0.08)"
+
+  # ---- destaque ----
+  # para trocar o lilás, mude junto: primary-color, state-active-color, state-light-active-color,
+  # ha-color-on-primary-quiet, ha-color-on-primary-normal, fx-destaque e fx-aceso
+  primary-color: "#b48cff"
+  accent-color: "#4fd8eb" # SEGUNDA COR (ciano)
+  state-icon-color: "#aaa5bc"
+  state-active-color: "#c4a6ff"
+  state-light-active-color: "#c4a6ff"
+  state-unavailable-color: "#777287"
+  switch-checked-color: "var(--primary-color)"
+  tile-color: "var(--primary-color)"
+  # botões e destaques do HA 2026 (paleta própria do HA, ligada aqui ao DESTAQUE)
+  ha-color-fill-primary-loud-resting: "var(--primary-color)"
+  ha-color-fill-primary-loud-hover: "color-mix(in srgb, var(--primary-color) 82%, #ffffff)"
+  ha-color-fill-primary-loud-active: "var(--primary-color)"
+  ha-color-fill-primary-normal-resting: "color-mix(in srgb, var(--primary-color) 22%, transparent)"
+  ha-color-fill-primary-normal-hover: "color-mix(in srgb, var(--primary-color) 32%, transparent)"
+  ha-color-fill-primary-normal-active: "color-mix(in srgb, var(--primary-color) 22%, transparent)"
+  ha-color-fill-primary-quiet-resting: "color-mix(in srgb, var(--primary-color) 10%, transparent)"
+  ha-color-fill-primary-quiet-hover: "color-mix(in srgb, var(--primary-color) 18%, transparent)"
+  ha-color-fill-primary-quiet-active: "color-mix(in srgb, var(--primary-color) 10%, transparent)"
+  ha-color-border-primary-quiet: "color-mix(in srgb, var(--primary-color) 25%, transparent)"
+  ha-color-border-primary-normal: "color-mix(in srgb, var(--primary-color) 55%, transparent)"
+  ha-color-border-primary-loud: "var(--primary-color)"
+  ha-color-on-primary-quiet: "#c4a6ff"
+  ha-color-on-primary-normal: "#c4a6ff"
+  ha-color-on-primary-loud: "#14101f"
+
+  # ---- cartões em relevo ----
+  card-background-color: "#211f2a"
+  ha-card-background: "linear-gradient(145deg, #25232e, #1b1a22)"
+  ha-card-border-color: "rgba(255, 255, 255, 0.07)"
+  ha-card-border-width: "1px"
+  ha-card-border-radius: "22px"
+  ha-card-box-shadow: "0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07)"
+
+  # ---- barra do topo e diálogos ----
+  app-header-background-color: "#15131c"
+  app-header-text-color: "#f4f2fa"
+  app-header-selection-bar-color: "var(--primary-color)"
+  app-header-border-bottom: "1px solid rgba(255, 255, 255, 0.07)"
+  mdc-theme-surface: "#211f2a"
+  ha-dialog-surface-background: "#211f2a"
+  ha-color-surface-default: "#211f2a"
+
+  # ---- menu lateral ----
+  sidebar-background-color: "#121118"
+  sidebar-text-color: "#d5d1e0"
+  sidebar-icon-color: "#aaa5bc"
+  sidebar-selected-background-color: "color-mix(in srgb, var(--primary-color) 16%, transparent)"
+  sidebar-selected-icon-color: "var(--primary-color)"
+  sidebar-selected-text-color: "#ffffff"
+  sidebar-menu-button-text-color: "#f4f2fa"
+  sidebar-border-color: "rgba(255, 255, 255, 0.07)"
+
+  # ---- campos, tabelas e configurações ----
+  input-fill-color: "#191820"
+  # campos de escolha e listas do HA 2026 (seletor de tema, de entidade...): escuros, sem fundo branco
+  ha-color-form-background: "#191820"
+  ha-color-form-background-hover: "#24222d"
+  ha-color-form-background-disabled: "#1b1a22"
+  ha-color-border-neutral-loud: "rgba(255, 255, 255, 0.35)"
+  ha-color-fill-neutral-quiet-resting: "rgba(255, 255, 255, 0.05)"
+  ha-color-fill-neutral-quiet-hover: "rgba(255, 255, 255, 0.10)"
+  ha-color-fill-neutral-quiet-active: "rgba(255, 255, 255, 0.14)"
+  ha-color-fill-neutral-normal-resting: "rgba(255, 255, 255, 0.08)"
+  ha-color-fill-neutral-normal-hover: "rgba(255, 255, 255, 0.14)"
+  ha-color-fill-neutral-normal-active: "rgba(255, 255, 255, 0.18)"
+  data-table-background-color: "#1b1a22"
+  table-row-background-color: "#211f2a"
+  table-row-alternative-background-color: "#1b1a22"
+  code-editor-background-color: "#14131a"
+  # editor de código (YAML, modelos): cores claras sobre o grafite
+  codemirror-property: "#c4a6ff"
+  codemirror-keyword: "#ff9ad5"
+  codemirror-atom: "#ffcf3a"
+  codemirror-number: "#ffcf3a"
+  codemirror-string: "#a6f3b8"
+  codemirror-string-2: "#a6f3b8"
+  codemirror-variable: "#f4f2fa"
+  codemirror-variable-2: "#7fe3f0"
+  codemirror-variable-3: "#7fe3f0"
+  codemirror-def: "#c4a6ff"
+  codemirror-builtin: "#ffb86b"
+  codemirror-operator: "#d5d1e0"
+  codemirror-comment: "#9691a6"
+  codemirror-tag: "#ff9ad5"
+  codemirror-meta: "#d5d1e0"
+  codemirror-attribute: "#ffb86b"
+  codemirror-qualifier: "#ffb86b"
+  codemirror-type: "#7fe3f0"
+
+  # ---- cartões fx_* (modelos de cards/doug-futurista-cards.yaml) ----
+  # Defina todas: a que faltar volta para a cor do Doug Futurista.
+  fx-superficie: "linear-gradient(145deg, #25232e, #1b1a22)"
+  fx-superficie-2: "#211f2a"
+  fx-superficie-ativa: "#302a45"
+  fx-borda: "rgba(255, 255, 255, 0.07)"
+  fx-sombra: "0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07)"
+  fx-raio: "22px"
+  fx-desfoque: "none"
+  fx-texto: "#f4f2fa"
+  fx-texto-2: "#bbb7ca"
+  fx-icone: "#aaa5bc"
+  fx-destaque: "#b48cff"
+  fx-ativo: "#4fd8eb"
+  fx-disco: "#14131a"
+  fx-disco-sombra: "inset 0 2px 5px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.06)"
+  fx-disco-folga: "5px"
+  fx-brilho: "none"
+  # estados
+  fx-aceso: "#c4a6ff"
+  fx-aberto: "#ffc24d"
+  fx-erro: "#ff93a0"
+  fx-ok: "#4be39a"
+  fx-indisponivel: "#e0957a"
+
+  # ---- card-mod (opcional): só a sombra da barra do topo ----
+  card-mod-theme: Doug Neon
+  card-mod-root: |
+    .header, app-header, .toolbar {
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+  # parte sempre do modo escuro do Home Assistant, mesmo com o usuário no modo claro
+  modes:
+    dark:
+      fx-desfoque: "none" # basta uma chave aqui para o Home Assistant usar o modo escuro
