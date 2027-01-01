@@ -1,6 +1,10 @@
-# Doug Futurista — tema para Home Assistant
+# Doug Futurista: temas para Home Assistant
 
-Tema escuro em **vidro azul-marinho** para o Home Assistant: cartões translúcidos com borda ciano,
+Dois temas escuros no mesmo pacote: o **Doug Futurista** e, a partir da 2.0, o **Doug Neon**.
+
+## Doug Futurista
+
+Tema em **vidro azul-marinho** para o Home Assistant: cartões translúcidos com borda ciano,
 menu lateral e barra do topo combinando, e um fundo com grade de circuito feito só com CSS
 (nenhuma imagem para baixar). Vale para os painéis, as páginas de área, as configurações e os diálogos.
 
@@ -9,6 +13,23 @@ Feito pelo canal **[Doug Smart Home](https://www.youtube.com/@dougsmarthome)**.
 ![Página de área com o tema Doug Futurista](https://raw.githubusercontent.com/dougbaptista/ha_tema_futurista/main/images/area.png)
 
 ![Configurações com o tema Doug Futurista](https://raw.githubusercontent.com/dougbaptista/ha_tema_futurista/main/images/configuracoes.png)
+
+## Doug Neon
+
+Grafite quase preto com brilho roxo nas bordas da tela, cartões em relevo, ícones em círculos rebaixados, lilás como
+destaque e ciano como segunda cor. Os cartões `fx_*` mudam junto com o tema.
+
+![Home de exemplo com o tema Doug Neon](https://raw.githubusercontent.com/dougbaptista/ha_tema_futurista/main/images/neon.jpg)
+
+## Vindo da 1.x
+
+- **O tema Doug Futurista não mudou.** O Doug Neon só aparece se você escolher.
+- **O Marketplace atualiza só os temas.** Para os cartões `fx_*` acompanharem o Doug Neon, cole de novo o conteúdo de
+  [`cards/doug-futurista-cards.yaml`](cards/doug-futurista-cards.yaml) no painel, uma vez. Nomes e variáveis são os mesmos.
+  Se você editou os modelos, guarde uma cópia antes.
+- **Sem colar de novo**, os cartões continuam funcionando, em azul-marinho, mesmo no Doug Neon.
+- **Corrigido:** no Home Assistant 2027.1, o `fx_aspirador` podia abrir com o erro "Custom element doesn't exist:
+  horizontal-stack" no lugar dos botões.
 
 ## Instalação
 
@@ -34,7 +55,7 @@ No Home Assistant 2026.10 ou anterior, o caminho é o mesmo pelo **HACS**: procu
 
 ## Como usar
 
-- **Só para você:** clique no seu nome (canto de baixo do menu) → **Tema** → **Doug Futurista**.
+- **Só para você:** clique no seu nome (canto de baixo do menu) → **Tema** → **Doug Futurista** ou **Doug Neon**.
 - **Para a casa toda:** rode a ação abaixo em **Ferramentas → Ações**. Quem estiver com "Padrão do servidor" passa a ver o tema.
 
   ```yaml
@@ -45,7 +66,7 @@ No Home Assistant 2026.10 ou anterior, o caminho é o mesmo pelo **HACS**: procu
 
   Repita com `mode: dark` para valer também no modo escuro.
 
-## Vidro de verdade (opcional)
+## Vidro de verdade (opcional, Doug Futurista)
 
 O desfoque atrás dos cartões e da barra do topo usa o **[card-mod](https://github.com/thomasloven/lovelace-card-mod)**.
 Sem ele, o tema funciona igual, só sem o desfoque.
@@ -65,7 +86,7 @@ Sem ele, o tema funciona igual, só sem o desfoque.
 
 O efeito aparece mais com uma imagem no fundo (veja abaixo). Com a grade padrão, que é quase transparente, ele é discreto.
 
-## Mudar a cor de destaque
+## Mudar a cor de destaque (Doug Futurista)
 
 Quer na cor do seu time? No arquivo `doug-futurista.yaml`, troque os dois valores marcados com `DESTAQUE`
 (`primary-color` e `accent-color`) e rode `frontend.reload_themes`. Botões, abas, menu, interruptores, bordas e a grade
@@ -78,12 +99,32 @@ do fundo seguem essas duas linhas.
 - **Imagem no fundo:** coloque a imagem em `www/` e troque o `lovelace-background` por
   `lovelace-background: center / cover no-repeat url("/local/fundo.jpg") fixed`.
 
+## Cores dos cartões no seu próprio tema
+
+Os cartões `fx_*` leem as variáveis abaixo. Sem elas, usam as cores do Doug Futurista. Para criar a sua versão, copie o bloco
+`Doug Neon` com outro nome (no título e em `card-mod-theme`) e mude os valores. Defina todas: a que faltar volta para o azul-marinho.
+
+| variável | o que muda |
+|---|---|
+| `fx-superficie`, `fx-superficie-2`, `fx-superficie-ativa` | fundo dos cartões grandes, dos botões e do que está ligado |
+| `fx-borda`, `fx-sombra`, `fx-raio`, `fx-desfoque` | cor da borda, sombra, cantos e desfoque (`fx_sensor` e `fx_acesso` usam a sombra de `ha-card-box-shadow`) |
+| `fx-texto`, `fx-texto-2`, `fx-icone` | texto principal, texto secundário e ícone em repouso |
+| `fx-destaque`, `fx-ativo` | botões do aspirador; movimento e "na base" |
+| `fx-disco`, `fx-disco-sombra`, `fx-disco-folga`, `fx-brilho` | círculo do ícone (fundo, sombra, tamanho) e brilho do ícone ligado |
+| `fx-aceso`, `fx-aberto`, `fx-erro`, `fx-ok`, `fx-indisponivel` | cores dos estados |
+
+Se uma view tiver `theme: Doug Futurista` fixo e o usuário estiver no Doug Neon, os cartões `fx_*` dela seguem o Doug Neon.
+
 ## Não perca suas mudanças
 
-Atualizar o tema pelo Marketplace substitui o arquivo `themes/doug-futurista/doug-futurista.yaml`. Para personalizar sem
-perder nada, salve uma cópia com outro nome dentro de `themes/` (por exemplo `themes/minha-casa.yaml`), troque a primeira
-linha `Doug Futurista:` por `Minha Casa:` e rode `frontend.reload_themes`. O tema "Minha Casa" aparece na lista e nenhuma
-atualização mexe nele.
+Atualizar pelo Marketplace substitui o arquivo `themes/doug-futurista/doug-futurista.yaml`. Para personalizar sem perder nada:
+
+1. Crie outro arquivo dentro de `themes/`, por exemplo `themes/minha-casa.yaml`.
+2. Copie para ele **só o bloco** do tema que você vai mudar (`Doug Futurista:` ou `Doug Neon:`), não o arquivo inteiro.
+3. Troque o nome na primeira linha e em `card-mod-theme`, por exemplo para `Minha Casa`.
+4. Rode `frontend.reload_themes`.
+
+O tema "Minha Casa" aparece na lista e nenhuma atualização mexe nele.
 
 ## Cartões (button-card)
 
@@ -108,9 +149,10 @@ Precisa de **button-card** e **layout-card** (os dois no Marketplace); o **card-
 
 **Doug Futurista** is a dark navy glass theme for Home Assistant: translucent cards with a cyan border,
 matching sidebar and header, and a CSS-only circuit-grid background (no image to download).
+Since 2.0 the package also includes **Doug Neon**: soft-relief graphite with purple and cyan. To make the `fx_*` cards follow it, paste `cards/doug-futurista-cards.yaml` into your dashboard again.
 Install it through **Settings → Marketplace** (search for *Doug Futurista*; HACS on older versions) or copy
 `themes/doug-futurista.yaml` into your `themes/` folder. Optional: install **card-mod** for the frosted-glass blur and load it with `frontend: extra_module_url: - /local/community/lovelace-card-mod/card-mod.js` (restart once).
-Change the accent color by editing the two `DESTAQUE` values.
+Change the Doug Futurista accent color by editing its two `DESTAQUE` values.
 
 ## Créditos e licença
 
