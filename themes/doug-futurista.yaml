@@ -134,8 +134,8 @@ Doug Futurista:
 Doug Neon:
   # ---- fundo (só CSS, sem imagem) ----
   lovelace-background: >-
-    radial-gradient(ellipse 45% 70% at 0% 15%, rgba(112, 66, 220, 0.34), transparent 70%),
-    radial-gradient(ellipse 40% 65% at 100% 85%, rgba(96, 54, 200, 0.28), transparent 70%),
+    radial-gradient(ellipse 38% 85% at 0% 20%, rgba(104, 56, 226, 0.58), transparent 72%),
+    radial-gradient(ellipse 36% 70% at 100% 88%, rgba(98, 54, 212, 0.42), transparent 72%),
     radial-gradient(ellipse 60% 30% at 70% 0%, rgba(79, 216, 235, 0.06), transparent 70%),
     linear-gradient(160deg, #15121f 0%, #0d0c12 100%) fixed
   primary-background-color: "#111016"
