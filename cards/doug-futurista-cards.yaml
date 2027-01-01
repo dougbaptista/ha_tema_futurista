@@ -92,8 +92,8 @@ fx_pessoa:
     info: |
       [[[
         if (!entity) return `<div style="color:var(--fx-erro, #ff9a9a);font-size:13px;line-height:1.3;white-space:normal">entidade não encontrada<br><b>${(this._config && this._config.entity) || '(sem entity)'}</b></div>`;
-        const nome = entity.attributes.friendly_name || '';
-        const e = entity.state === 'home' ? 'Em casa' : entity.state === 'not_home' ? 'Fora' : ['unknown', 'unavailable'].includes(entity.state) ? 'Sem localização' : entity.state;
+        const nome = (entity.attributes.friendly_name || '').replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
+        const e = entity.state === 'home' ? 'Em casa' : entity.state === 'not_home' ? 'Fora' : ['unknown', 'unavailable'].includes(entity.state) ? 'Sem localização' : entity.state.replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
         const cor = entity.state === 'home' ? 'var(--fx-ok, #34e08a)' : 'var(--fx-texto-2, #9fb0cc)';
         const b = states[variables.bateria] ? parseFloat(states[variables.bateria].state) : NaN;
         const passos = states[variables.passos] ? parseFloat(states[variables.passos].state) : NaN;
@@ -208,7 +208,7 @@ fx_aspirador:
         const item = (ic, txt) => `<span style="display:flex;align-items:center;gap:4px"><ha-icon icon="${ic}" style="--mdc-icon-size:18px"></ha-icon>${txt}</span>`;
         return `<div style="display:flex;gap:10px;font-size:13px;color:var(--fx-texto-2, #cfe3ff);flex-wrap:nowrap;white-space:nowrap">
           ${item('mdi:battery', b ? Math.round(parseFloat(b.state)) + '%' : '--')}
-          ${item('mdi:texture-box', a ? a.state + ' m²' : '--')}
+          ${item('mdi:texture-box', a ? a.state.replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';') + ' m²' : '--')}
           ${item('mdi:timer-outline', t ? parseInt(t.state) + ' min' : '--')}</div>`;
       ]]]
     botoes:
@@ -316,7 +316,7 @@ fx_luz:
       const on = entity.state === 'on';
       const indis = ['unavailable', 'unknown'].includes(entity.state);
       const dom = entity.entity_id.split('.')[0];
-      let nome = variables.nome || entity.attributes.friendly_name || entity.entity_id;
+      let nome = variables.nome || (entity.attributes.friendly_name || entity.entity_id).replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
       nome = nome.replace(/^Luz /i, '');
       const br = entity.attributes.brightness;
       const sub = indis ? 'indisponível' : on ? (br ? Math.round(br / 2.55) + '%' : 'ligada') : 'apagada';
@@ -368,11 +368,11 @@ fx_sensor:
       const tipo = variables.tipo || 'porta';
       const rel = (iso) => { const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000)); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
       const ic = {porta: on ? 'mdi:door-open' : 'mdi:door-closed', janela: on ? 'mdi:window-open-variant' : 'mdi:window-closed-variant', movimento: on ? 'mdi:motion-sensor' : 'mdi:motion-sensor-off', pessoa: on ? 'mdi:account-alert' : 'mdi:account-outline', campainha: on ? 'mdi:bell-ring' : 'mdi:bell-outline'}[tipo] || 'mdi:circle';
-      const txt = {porta: on ? 'aberta' : 'fechada', janela: on ? 'aberta' : 'fechada', movimento: on ? 'movimento' : 'parado', pessoa: on ? 'pessoa!' : 'nada', campainha: on ? 'tocando' : 'quieta'}[tipo] || entity.state;
+      const txt = {porta: on ? 'aberta' : 'fechada', janela: on ? 'aberta' : 'fechada', movimento: on ? 'movimento' : 'parado', pessoa: on ? 'pessoa!' : 'nada', campainha: on ? 'tocando' : 'quieta'}[tipo] || entity.state.replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
       const hex = tipo === 'pessoa' ? '#ff5a6e' : tipo === 'movimento' ? '#3cc8ff' : '#ffc83c';
       const v = tipo === 'pessoa' ? '--fx-erro' : tipo === 'movimento' ? '--fx-ativo' : '--fx-aberto';
       const cor = indis ? 'var(--fx-indisponivel, #ff7a7a)' : on ? `var(${v}, ${hex})` : 'var(--fx-icone, #7f93b3)';
-      const nome = variables.nome || (entity.attributes.friendly_name || '').replace(/ (Contact|Contato)$/i, '');
+      const nome = variables.nome || (entity.attributes.friendly_name || '').replace(/ (Contact|Contato)$/i, '').replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
       const sub = indis ? 'indisponível' : `${txt} · ${rel(entity.last_changed)}`;
       return `<div style="display:flex;align-items:center;gap:10px;text-align:left">
         <ha-icon icon="${ic}" style="--mdc-icon-size:26px;color:${cor};margin:0 calc(-0.5 * var(--fx-disco-folga, 0px)) 0 0;flex:none;padding:var(--fx-disco-folga, 0px);border-radius:50%;background:var(--fx-disco, none);box-shadow:var(--fx-disco-sombra, none);${on ? 'filter:var(--fx-brilho, drop-shadow(0 0 7px ' + hex + '99))' : ''}"></ha-icon>

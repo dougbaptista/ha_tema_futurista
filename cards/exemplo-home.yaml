@@ -189,7 +189,7 @@
           template: fx_acesso
           entity: cover.portao
           variables: {tipo: portao, titulo: Portão}
-          tap_action: {action: toggle}
+          tap_action: {action: more-info}   # abre os detalhes; com toggle, um toque sem querer abre o portão
 
     # ---- ambientes: um por cômodo, com contador de luzes ----
     - type: vertical-stack

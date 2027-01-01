@@ -23,6 +23,7 @@ destaque e ciano como segunda cor. Os cartões `fx_*` mudam junto com o tema.
 
 ## Vindo da 1.x
 
+- **Menu, topo e janela de detalhes em relevo** vêm com os [Doug Cards](https://github.com/dougbaptista/ha_doug_cards), que também trazem termostato circular e cartões com barra. Sem eles, o tema muda só as cores.
 - **O tema Doug Futurista não mudou.** O Doug Neon só aparece se você escolher.
 - **O Marketplace atualiza só os temas.** Para os cartões `fx_*` acompanharem o Doug Neon, cole de novo o conteúdo de
   [`cards/doug-futurista-cards.yaml`](cards/doug-futurista-cards.yaml) no painel, uma vez. Nomes e variáveis são os mesmos.

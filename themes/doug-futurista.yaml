@@ -185,10 +185,11 @@ Doug Neon:
   ha-card-box-shadow: "0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07)"
 
   # ---- barra do topo e diálogos ----
-  app-header-background-color: "#15131c"
+  app-header-background-color: "rgba(20, 18, 29, 0.86)"
+  app-header-backdrop-filter: "blur(16px)"
   app-header-text-color: "#f4f2fa"
   app-header-selection-bar-color: "var(--primary-color)"
-  app-header-border-bottom: "1px solid rgba(255, 255, 255, 0.07)"
+  app-header-border-bottom: "1px solid transparent"
   mdc-theme-surface: "#211f2a"
   ha-dialog-surface-background: "#211f2a"
   ha-color-surface-default: "#211f2a"
@@ -239,6 +240,28 @@ Doug Neon:
   codemirror-attribute: "#ffb86b"
   codemirror-qualifier: "#ffb86b"
   codemirror-type: "#7fe3f0"
+
+  # ---- pop-up (detalhes dos aparelhos) ----
+  ha-dialog-border-radius: "28px"
+  ha-dialog-scrim-backdrop-filter: "blur(7px)"
+  ha-bottom-sheet-border-radius: "28px"
+  ha-bottom-sheet-surface-background: "#1b1a22"
+  ha-bottom-sheet-scrim-backdrop-filter: "blur(7px)"
+  state-switch-active-color: "#a67cff"
+  state-input_boolean-active-color: "#a67cff"
+  state-climate-auto-color: "#a67cff"
+  state-climate-heat-cool-color: "#a67cff"
+  state-climate-heat_cool-color: "#a67cff"
+  state-climate-cool-color: "#4fd8eb"
+  state-climate-heat-color: "#ffae5c"
+  state-climate-dry-color: "#ffc24d"
+  state-climate-fan_only-color: "#7fe3f0"
+
+  # ---- com os Doug Cards instalados: fonte e menu, topo e pop-up em relevo ----
+  # apague doug-moldura para voltar ao menu, ao topo e ao pop-up padrão
+  ha-font-family-body: "'Doug Montserrat', Montserrat, Roboto, Noto, sans-serif"
+  ha-font-family-heading: "'Doug Montserrat', Montserrat, Roboto, Noto, sans-serif"
+  doug-moldura: "1"
 
   # ---- cartões fx_* (modelos de cards/doug-futurista-cards.yaml) ----
   # Defina todas: a que faltar volta para a cor do Doug Futurista.
